@@ -8,7 +8,7 @@ This record supports the S-group lead article of *CSP J/S 2026: a nationwide tou
 
 **S 组四题。** 2026 年 CSP 第二轮提高组四道题是 `subway`、`crystal`、`hub`、`migrate`。本文只写这四题。
 
-**四道题的官方测试数据都在仓库里**，随 2026-11-05 公告发布，共 180 个文件（`subway` 25 组、`crystal` 20 组、`hub` 20 组、`migrate` 25 组，每组一对 `.in`/`.ans`）。原始包 `CSP-S-2026-official.zip` 为 237,557,850 字节，SHA-256 `b30c09c093ef916aac78f83e152e626cd5fc87bfd9976f3c46eadb839d309c6c`；校验记录见 [official test data verification](docs/official-test-data-verification.md)。
+**四道题的官方测试数据都在仓库里**，随 2026-11-05 公告发布，共 180 个文件（`subway` 25 组、`crystal` 20 组、`hub` 20 组、`migrate` 25 组，合计 90 组，每组一对 `.in`/`.ans`）。原始包 `CSP-S-2026-official.zip` 为 237,557,850 字节，SHA-256 `b30c09c093ef916aac78f83e152e626cd5fc87bfd9976f3c46eadb839d309c6c`；校验记录见 [official test data verification](../official-test-data-verification.md)。
 
 **四道题的题面都在归档里。** `JS/S/JS-S00009/hub/hub.cpp`（178,163 字节，blob `76d1f4cfdd14`）不是源码，是一份 13 页的 PDF，内容就是整份 CSP-S 2026 第二轮试卷：四题题面、样例 1–2 的完整输入输出与解释、样例 3 及以后各自满足的测试点、四张数据范围表、以及「注意事项」。用 `pdftotext -enc UTF-8 -layout` 提取全文（27,703 字节），行号引用均以该文本为准：`crystal` L42–148、`subway` L150–357、`migrate` L361–520、`hub` L521–700。
 
@@ -27,7 +27,7 @@ This record supports the S-group lead article of *CSP J/S 2026: a nationwide tou
 | `[文本]` | 从源码文本可直接判定（例如括号不配对） | 可以说「按文本判断编译不过」，不能说「评测结果是零分」 |
 | `[推断]` | 由代码反推，未经题面或运行证实 | 必须显式写成推断 |
 
-**不评价动机。** 本文只描述文件里有什么、与官方答案什么关系。相似度观察不写成作弊结论（[CONTRIBUTING.md](CONTRIBUTING.md) 的相似度条款）。
+**不评价动机。** 本文只描述文件里有什么、与官方答案什么关系。相似度观察不写成作弊结论（[CONTRIBUTING.md](../../CONTRIBUTING.md) 的相似度条款）。
 
 ## 2. 最重要的发现：样例答案与测试点答案是两套 / samples vs official tests
 
@@ -73,7 +73,7 @@ This record supports the S-group lead article of *CSP J/S 2026: a nationwide tou
 
 ### 2.3 样例答案与官方测试点的三层关系
 
-把上表与官方 180 组 `.ans` 逐组比对，得到三种不同情况，必须分开说。
+把上表与官方 90 组 `.ans` 逐组比对，得到三种不同情况，必须分开说。
 
 **第一层：只有两个样例与官方测试点完全重合，且都是一个来源。** `migrate3.ans` 与官方第 3、4、5 组逐值相同（`[逐值]`）；`migrate6.ans` 与官方第 19、20、21 组逐值相同（`[逐值]`）。官方这些测试点本来就共用答案，所以同一条选手表在两个口径下都能对上。**这一层不能用来证明「选手拿到了官方答案」**——它同样能用「选手抄了样例」解释，而且后者更省。
 
@@ -106,7 +106,7 @@ This record supports the S-group lead article of *CSP J/S 2026: a nationwide tou
 
 > 输入的第一行包含两个非负整数 c, t，分别表示测试点编号与测试数据组数。特别地，若 c = 0，则该测试点为样例。
 
-官方 180 组数据里 `c` 的实际取值范围：
+官方 90 组数据里 `c` 的实际取值范围：
 
 - `subway`：1…25，**不含 0**
 - `hub`：1…20，**不含 0**
@@ -259,7 +259,7 @@ else cout<<s;
 
 按题分布：`subway` 33、`hub` 12、`crystal` 5、`migrate` 3，另有 1 份落在非四题目录（`HN/S/HN-S00678/1.cpp`）。按省：SC 7、FJ 6、SH 6、GD/HB/JL/LN/TJ/XJ 各 3，AH/GX/GZ/JS/SD/ZJ 各 2，GS/HA/HE/HN/SX 各 1。
 
-分类：注释为主 14、巨型字面量 20、死循环输出 2、其它 19。剥离顺序必须是**先剥字符串、再剥 `//` 与 `/* */`**（否则字符串里的 `//` 会把后半行整段吃掉）。按此剥离后，这 54 份的**代码字节中位数是 691 B；其中 33 份不足 2 KB、30 份不足 1 KB、18 份不足 512 B、5 份不足 256 B，另有 2 份剥完一个字节代码都不剩**（`SC/S/SC-S00343/hub/hub.cpp`、`SH/S/SH-S01012/hub/hub.cpp`）。
+分类（非完全互斥，合计 55 项次，其中 1 份同时命中两类特征，覆盖全部 54 份）：注释为主 14、巨型字面量 20、死循环输出 2、其它 19。剥离顺序必须是**先剥字符串、再剥 `//` 与 `/* */`**（否则字符串里的 `//` 会把后半行整段吃掉）。按此剥离后，这 54 份的**代码字节中位数是 691 B；其中 33 份不足 2 KB、30 份不足 1 KB、18 份不足 512 B、5 份不足 256 B，另有 2 份剥完一个字节代码都不剩**（`SC/S/SC-S00343/hub/hub.cpp`、`SH/S/SH-S01012/hub/hub.cpp`）。
 
 最极端的五份：
 

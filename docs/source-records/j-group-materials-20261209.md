@@ -85,7 +85,7 @@ This record supports the J-group lead article of *CSP J/S 2026: a nationwide tou
 | 大小 | 15,457,265 字节 |
 | SHA-256 | `69ffe05914c7dd969cc2975d597bf4631188f40038edde77ec8a0acb575dcde1` |
 | 下载 ID | `DE7E9848FC318E82B3B2479E0CB129C2E42ECA12512ECE474D7DEF3CB77C051C` |
-| 文件数 | 180 对 `.in`/`.ans`（travel 20、string 25、and 20、card 25） |
+| 文件数 | 90 对 `.in`/`.ans`（共 180 个文件：travel 20、string 25、and 20、card 25） |
 | 逐文件清单 | `test-data/J/official/manifest.json` |
 
 `test-data/` 在工作区里不存在（稀疏检出未物化），读法见 §9。
